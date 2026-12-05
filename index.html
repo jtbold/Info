@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jeffrey A. Stanley, MBA — Applied AI &amp; Executive Operations Portfolio</title>
+<style>
+  :root {
+    --navy: #0f2544;
+    --navy-light: #1b365d;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --red: #dc2626;
+    --red-soft: #fef2f2;
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  /* Header / Hero */
+  .hero {
+    background: linear-gradient(135deg, #0b1c36 0%, #1b365d 60%, #1e40af 100%);
+    color: #fff;
+    padding: 56px 24px 48px;
+    border-bottom: 4px solid #3b82f6;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  .hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+  .hero h1 { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .hero-sub { font-size: 1.15rem; color: #bfdbfe; font-weight: 500; margin-bottom: 16px; }
+  .hero-desc { max-width: 720px; color: #e2e8f0; font-size: 1rem; margin-bottom: 22px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 0.92rem;
+    text-decoration: none; cursor: pointer; border: none; transition: all 0.15s ease;
+  }
+  .btn-primary { background: #3b82f6; color: #fff; }
+  .btn-primary:hover { background: #2563eb; transform: translateY(-1px); }
+  .btn-outline { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
+  .btn-sm { padding: 7px 13px; font-size: 0.84rem; border-radius: 6px; }
+  .btn-dark { background: var(--navy); color: #fff; }
+  .btn-dark:hover { background: var(--navy-light); }
+  .btn-ghost { background: #f1f5f9; color: var(--navy); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: #e2e8f0; }
+
+  /* Credentials Strip */
+  .cred-strip {
+    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+  .cred-pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.22);
+    color: #f8fafc;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.83rem;
+    font-weight: 600;
+  }
+
+  /* Metrics Bar */
+  .metrics-bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 22px 24px;
+  }
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 18px;
+  }
+  .metric-box {
+    border-left: 3px solid var(--accent);
+    padding-left: 14px;
+  }
+  .metric-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); }
+  .metric-lbl { font-size: 0.84rem; color: var(--muted); }
+
+  /* Main Content */
+  .main { padding: 40px 24px 64px; }
+  .section-head {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    flex-wrap: wrap; gap: 16px; margin-bottom: 24px;
+  }
+  .section-head h2 { font-size: 1.6rem; color: var(--navy); font-weight: 800; }
+  .section-head p { color: var(--muted); font-size: 0.96rem; margin-top: 4px; }
+
+  /* Filter Tabs */
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .filter-btn {
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border);
+    background: #fff; color: var(--muted); font-weight: 600; font-size: 0.86rem;
+    cursor: pointer; transition: all 0.15s ease;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Project Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 22px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08); }
+  .card-tag {
+    display: inline-block; align-self: flex-start;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 12px;
+  }
+  .tag-blue { background: var(--accent-soft); color: var(--accent); }
+  .tag-green { background: var(--emerald-soft); color: var(--emerald); }
+  .tag-amber { background: var(--amber-soft); color: var(--amber); }
+  .card h3 { font-size: 1.22rem; color: var(--navy); font-weight: 800; margin-bottom: 8px; }
+  .card-summary { font-size: 0.93rem; color: var(--muted); margin-bottom: 16px; flex-grow: 1; }
+  .impact-box {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 8px;
+    padding: 10px 12px; font-size: 0.85rem; margin-bottom: 14px;
+  }
+  .impact-box strong { color: var(--navy); }
+  .tech-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .tech {
+    background: #f1f5f9; color: #334155; font-size: 0.76rem; font-weight: 600;
+    padding: 3px 9px; border-radius: 5px;
+  }
+  .card-footer { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Interactive Demo Banner (Live AP Simulator inside the page!) */
+  .sim-panel {
+    margin-top: 46px;
+    background: #fff;
+    border: 2px solid #cbd5e1;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  .sim-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 14px; margin-bottom: 18px;
+  }
+  .sim-kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .sim-kpi {
+    background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .sim-kpi .k-num { font-size: 1.3rem; font-weight: 800; color: var(--navy); }
+  .sim-kpi .k-lbl { font-size: 0.78rem; color: var(--muted); }
+  table.sim-table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+  table.sim-table th, table.sim-table td {
+    text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border);
+  }
+  table.sim-table th { background: #f1f5f9; color: var(--navy); font-weight: 700; }
+  .badge {
+    display: inline-block; padding: 3px 8px; border-radius: 999px;
+    font-size: 0.74rem; font-weight: 700;
+  }
+  .badge-ok { background: var(--emerald-soft); color: var(--emerald); }
+  .badge-flag { background: var(--red-soft); color: var(--red); }
+  .badge-done { background: var(--accent-soft); color: var(--accent); }
+
+  /* Books & Background */
+  .books-section {
+    margin-top: 48px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .books-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px; margin-top: 16px;
+  }
+  .book-item {
+    background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--navy);
+    border-radius: 8px; padding: 12px 14px;
+  }
+  .book-item strong { display: block; color: var(--navy); font-size: 0.94rem; margin-bottom: 3px; }
+  .book-item span { font-size: 0.82rem; color: var(--muted); }
+
+  /* Modal */
+  .modal-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px; max-width: 780px; width: 100%;
+    max-height: 88vh; overflow-y: auto; padding: 28px; position: relative;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+  }
+  .modal-close {
+    position: absolute; top: 18px; right: 18px; background: #f1f5f9; border: none;
+    width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; cursor: pointer;
+    color: var(--navy); font-weight: 700;
+  }
+  .modal h3 { font-size: 1.4rem; color: var(--navy); margin-bottom: 8px; padding-right: 40px; }
+  .modal h4 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 18px 0 6px; }
+  .modal p, .modal li { font-size: 0.93rem; color: #334155; }
+  .modal ul { padding-left: 20px; margin-bottom: 10px; }
+  .code-block {
+    background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px;
+    font-family: Consolas, "Courier New", monospace; font-size: 0.8rem;
+    overflow-x: auto; white-space: pre; line-height: 1.5; margin-top: 8px;
+  }
+  .flow-bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 6px;
+  }
+  .flow-step {
+    background: var(--accent-soft); color: var(--navy); border: 1px solid #bfdbfe;
+    padding: 6px 11px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+  }
+  .flow-arrow { color: var(--accent); font-weight: 800; }
+
+  footer {
+    text-align: center; padding: 28px 24px; color: var(--muted); font-size: 0.85rem;
+    border-top: 1px solid var(--border); background: #fff;
+  }
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; background: var(--navy); color: #fff;
+    padding: 10px 18px; border-radius: 8px; font-size: 0.88rem; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease; z-index: 2000;
+  }
+  .toast.show { opacity: 1; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 1.75rem; }
+    .grid { grid-template-columns: 1fr; }
+    table.sim-table { font-size: 0.78rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <h1>Jeffrey A. Stanley, MBA</h1>
+        <div class="hero-sub">Applied AI Builder &nbsp;|&nbsp; Executive Operations &amp; Risk Leader &nbsp;|&nbsp; Founder, Luddite Learning</div>
+        <p class="hero-desc">
+          Former Brokerage President, Managing Director, Fixed Income SVP/CRO, and U.S. Marine Corps Veteran (M60A1 Tank Commander)
+          who builds practical, governed AI systems—connecting LLM reasoning, vision extraction, multi-model evaluation, and
+          human-in-the-loop audit trails directly to real-world finance, healthcare, retail, and industrial workflows.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="copyEmail()">Copy Email: jeff@ludditelearning.com</button>
+          <a class="btn btn-outline" href="tel:+17207204597">Call: (720) 720-4597</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/jeffrey-a-stanley" target="_blank" rel="noopener">LinkedIn Profile</a>
+          <a class="btn btn-outline" href="#live-demo">Try Live AP Agent Demo ↓</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cred-strip">
+      <span class="cred-pill">Stanford Online — AI in Healthcare Specialization</span>
+      <span class="cred-pill">Google Cloud — Generative AI Leader</span>
+      <span class="cred-pill">COSO Enterprise Risk Management (ERM)</span>
+      <span class="cred-pill">MBA &amp; BA in Finance</span>
+      <span class="cred-pill">U.S. Marine Corps Veteran (Sgt)</span>
+      <span class="cred-pill">Denver Metro, CO</span>
+    </div>
+  </div>
+</header>
+
+<section class="metrics-bar">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric-box">
+        <div class="metric-val">6 Shipped Systems</div>
+        <div class="metric-lbl">End-to-end AI apps across FinOps, Evals, Healthcare, Retail &amp; Hardware</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">Nearly 50% OpEx Cut</div>
+        <div class="metric-lbl">Enterprise infrastructure &amp; vendor contract overhaul (InspereX)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">90-Day Bank M&amp;A</div>
+        <div class="metric-lbl">Corporate, regulatory &amp; balance-sheet due diligence execution (TabaPay)</div>
+      </div>
+      <div class="metric-box">
+        <div class="metric-val">Published Author</div>
+        <div class="metric-lbl">Prolific Amazon catalog across AI, Risk, Nonprofit Scaling, Healthcare &amp; Leadership</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="main">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>Selected Working AI Builds &amp; Architectures</h2>
+        <p>Click <strong>Inspect Architecture &amp; Code</strong> on any project to view the real workflow, safety controls, and sanitized technical highlights.</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Builds (6)</button>
+      <button class="filter-btn" onclick="filterCards('finops', this)">Enterprise Finance &amp; Controls</button>
+      <button class="filter-btn" onclick="filterCards('evals', this)">Multi-Agent &amp; Evals</button>
+      <button class="filter-btn" onclick="filterCards('health', this)">Edge AI &amp; Healthcare</button>
+      <button class="filter-btn" onclick="filterCards('industrial', this)">Hardware &amp; Industrial</button>
+    </div>
+
+    <div class="grid" id="project-grid">
+      <!-- Project 1 -->
+      <article class="card" data-cat="finops evals">
+        <span class="card-tag tag-blue">Enterprise FinOps &amp; Controls</span>
+        <h3>3-Way AP Invoice Reconciliation Agent</h3>
+        <p class="card-summary">
+          Click-to-run standalone Python + Vision LLM reconciliation system matching unstructured vendor PDF invoices
+          against Purchase Orders and Warehouse Receipts—routing only verified discrepancies into a human-in-the-loop
+          approval queue with an immutable audit trail.
+        </p>
+        <div class="impact-box">
+          <strong>Quantified Impact:</strong> Auto-clears 50–80% of clean invoice volume; flags price creep, quantity gaps &amp; unauthorized charges to recover 2–5% of leaked AP spend.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Python</span><span class="tech">Claude Vision API</span><span class="tech">Streamlit (.exe)</span><span class="tech">Human-in-the-Loop</span><span class="tech">Audit Log</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('ap')">Inspect Architecture &amp; Code</button>
+          <a class="btn btn-ghost btn-sm" href="#live-demo">Run Interactive Demo ↓</a>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="card" data-cat="evals health">
+        <span class="card-tag tag-green">Multi-Agent &amp; Hallucination Evals</span>
+        <h3>Sovereign Council (3-Model Adversarial Consensus)</h3>
+        <p class="card-summary">
+          On-device Android multi-agent reasoning architecture that refuses to trust single-pass LLM answers.
+          Orchestrates three local quantized models in a structured <em>Specialist → Skeptic → Judge</em> debate loop
+          to surface contradictions, score confidence, and enforce hardware thermal safety.
+        </p>
+        <div class="impact-box">
+          <strong>Key Innovation:</strong> Zero-cloud multi-model adversarial evaluation with structured synthesis verdicts and custom <code>ThermalGuard</code> NPU/battery protection.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Kotlin / Android</span><span class="tech">Gemma / Phi-4 / Qwen</span><span class="tech">Multi-Agent Debate</span><span class="tech">ThermalGuard</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('council')">Inspect Architecture &amp; Code</button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card" data-cat="health">
+        <span class="card-tag tag-green">Offline Edge AI &amp; Global Health</span>
+        <h3>FieldMedic AI (15-Language Offline Clinical Triage)</h3>
+        <p class="card-summary">
+          Originated after using vision AI to read my own torn-ACL knee MRI 12 days ahead of the radiologist report.
+          Built as a zero-internet, privacy-first Android clinical triage and medical imaging assistant running 4-bit
+          quantized models locally via <code>llama.cpp</code>/JNI—donated free to developing-world clinics.
+        </p>
+        <div class="impact-box">
+          <strong>Humanitarian Impact:</strong> 100% offline inference across 15 languages; paired with a rural clinic radiology &amp; blood-test implementation plan for Ghana and published book <em>The Algorithmic Scalpel</em>.
+        </div>
+        <div class="tech-row">
+          <span class="tech">MedGemma-4B / Moondream2</span><span class="tech">4-bit GGUF</span><span class="tech">llama.cpp / JNI</span><span class="tech">Zero-Cloud Privacy</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('fieldmedic')">Inspect Architecture &amp; Story</button>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="card" data-cat="industrial finops">
+        <span class="card-tag tag-amber">Industrial SMB &amp; Supply Chain</span>
+        <h3>Heavy Equipment — 50-State Valuation &amp; Arbitrage Pipeline</h3>
+        <p class="card-summary">
+          Built for an independent heavy-machinery business competing against national rental chains. Extracts dense
+          multi-column <em>MachineryTrader</em> PDFs via Vision AI, benchmarks against a local Parquet auction-comp database,
+          applies machine-hour depreciation and 7-tier heavy-haul freight math, and links to BLE smart glasses.
+        </p>
+        <div class="impact-box">
+          <strong>Business Outcome:</strong> Cut manual auction &amp; PDF underwriting from hours per machine to minutes—giving a small operator disciplined, margin-protected buy/no-buy pricing on the yard.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Gemini 2.5 Flash</span><span class="tech">PyMuPDF</span><span class="tech">Parquet / SQL</span><span class="tech">Haversine Freight</span><span class="tech">CyanBridge BLE</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('bfi')">Inspect Architecture &amp; Pipeline</button>
+        </div>
+      </article>
+
+      <!-- Project 5 -->
+      <article class="card" data-cat="evals finops">
+        <span class="card-tag tag-blue">Retail AI Advisors &amp; Evals</span>
+        <h3>Dual-LLM Consumer Appraisal &amp; Advisory Web Apps</h3>
+        <p class="card-summary">
+          Suite of phone-friendly counter advisor apps (<em>Tania's Treasures</em> &amp; <em>5-Pictures-5-Minutes</em> specialty
+          buyer) for independent retailers. Runs Claude and Gemini vision models in parallel with an automated
+          <strong>Agree / Diverge</strong> confidence call so non-technical shop staff never overpay on bad AI guesses.
+        </p>
+        <div class="impact-box">
+          <strong>Shop-Floor Impact:</strong> Reduced manual item identification, condition grading, comp lookup, and listing copywriting from ~25 minutes per item to under 5 minutes.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Python / Flask</span><span class="tech">Claude + Gemini Parallel</span><span class="tech">Agree/Diverge Eval</span><span class="tech">Retail UX</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('retail')">Inspect Architecture &amp; Eval Logic</button>
+        </div>
+      </article>
+
+      <!-- Project 6 -->
+      <article class="card" data-cat="industrial">
+        <span class="card-tag tag-amber">Embedded Hardware &amp; Safety Controls</span>
+        <h3>Ferrari CAN-Bus &amp; UDS AI Diagnostic Server</h3>
+        <p class="card-summary">
+          Built purely for the satisfaction of solving a real luxury-hardware puzzle: a Python/Flask server connected to
+          a 500 kbps CAN bus (CANable 2.0 + 12+8 SGW bypass) that enforces a strict read-only UDS service whitelist while
+          Gemini translates opaque ECU hex fault codes into plain-English diagnostic guidance.
+        </p>
+        <div class="impact-box">
+          <strong>Safety-First Engineering:</strong> Hard-coded read-only whitelist (<code>0x22</code>, <code>0x10</code>, <code>0x3E</code>) blocks any risky write/control frames while polling BMS, Hybrid, BCM, and SRS modules.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Python / Flask</span><span class="tech">python-can / udsoncan</span><span class="tech">500 kbps slcan</span><span class="tech">Safety Whitelist</span><span class="tech">Gemini API</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('ferrari')">Inspect Architecture &amp; Code</button>
+        </div>
+      </article>
+    </div>
+
+    <!-- Interactive Live AP Simulator -->
+    <section class="sim-panel" id="live-demo">
+      <div class="sim-head">
+        <div>
+          <span class="card-tag tag-blue" style="margin-bottom:6px;">Interactive Proof-of-Concept Preview</span>
+          <h2 style="font-size:1.4rem; color:var(--navy);">Try the 3-Way AP Reconciliation Agent (Sample Audit Run)</h2>
+          <p style="font-size:0.9rem; color:var(--muted);">
+            Based on actual POC output (<code>agent/EXECUTIVE_SUMMARY.md</code> &amp; <code>TXN-0001</code>). Click an action on any flagged exception to see the human-in-the-loop audit log update live.
+          </p>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="resetSim()">Reset Sample Audit</button>
+      </div>
+
+      <div class="sim-kpis">
+        <div class="sim-kpi"><div class="k-num">10</div><div class="k-lbl">Invoices Processed</div></div>
+        <div class="sim-kpi"><div class="k-num" style="color:var(--emerald);">5 (50%)</div><div class="k-lbl">Auto-Approved (0 Human Min)</div></div>
+        <div class="sim-kpi"><div class="k-num" style="color:var(--red);" id="sim-open">3 Flagged</div><div class="k-lbl">Exceptions Shown Below</div></div>
+        <div class="sim-kpi"><div class="k-num" style="color:var(--navy);">$4,821.73</div><div class="k-lbl">Total Batch Variance Caught</div></div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="sim-table">
+          <thead>
+            <tr>
+              <th>Txn ID</th>
+              <th>Vendor / PO</th>
+              <th>3-Way Check (PO ↔ Receipt ↔ PDF)</th>
+              <th>Variance</th>
+              <th>Status</th>
+              <th>Human Approval Gate</th>
+            </tr>
+          </thead>
+          <tbody id="sim-tbody"></tbody>
+        </table>
+      </div>
+      <div id="sim-audit-log" style="margin-top:14px; font-family:Consolas,monospace; font-size:0.8rem; background:#f8fafc; border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:#334155;">
+        <strong>Immutable Audit Trail:</strong> Ready — click "Dispute" or "Approve" above to log a reviewer decision.
+      </div>
+    </section>
+
+    <!-- Published Books -->
+    <section class="books-section">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <h2 style="font-size:1.35rem; color:var(--navy); font-weight:800;">Featured Published Books (Amazon)</h2>
+          <p style="font-size:0.92rem; color:var(--muted); margin-top:4px;">Selected executive &amp; AI titles from my full Amazon Author catalog—practical field manuals bridging risk governance, nonprofit scaling, austere healthcare, and real-world AI adoption.</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="https://www.amazon.com/stores/Jeffrey-Stanley/author/B0FCZBWFXX/allbooks" target="_blank" rel="noopener">View Full Amazon Author Catalog &rarr;</a>
+      </div>
+      <div class="books-grid">
+        <div class="book-item">
+          <strong>The AI-Powered SMB</strong>
+          <span>A Practical Guide to Boosting Efficiency, Growth, and Innovation</span>
+        </div>
+        <div class="book-item">
+          <strong>Nonprofit Growth Engine</strong>
+          <span>Using AI and Corporate Talent to Rapidly Scale Operations</span>
+        </div>
+        <div class="book-item">
+          <strong>The Algorithmic Scalpel</strong>
+          <span>AI and the Future of Medicine in Austere Environments</span>
+        </div>
+        <div class="book-item">
+          <strong>Shadow Metrics</strong>
+          <span>Commanding Risk in a Chaotic World</span>
+        </div>
+        <div class="book-item">
+          <strong>The Boardroom and the Battlefield</strong>
+          <span>Leadership Lessons from Operations, Finance &amp; Military Service</span>
+        </div>
+        <div class="book-item">
+          <strong>The One-Eyed King's Guide to Success</strong>
+          <span>Practical Strategy, Perspective &amp; Decision-Making Under Uncertainty</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <strong>Jeffrey A. Stanley, MBA</strong> &nbsp;·&nbsp; Denver Metro (Parker), CO &nbsp;·&nbsp;
+    (720) 720-4597 &nbsp;·&nbsp; jeff@ludditelearning.com &nbsp;·&nbsp;
+    Built with real working systems, zero fluff, and human-in-the-loop governance.
+  </div>
+</footer>
+
+<!-- Detail Modal -->
+<div class="modal-backdrop" id="modal-backdrop" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard!</div>
+
+<script>
+const PROJECTS = {
+  ap: {
+    title: "3-Way AP Invoice Reconciliation Agent",
+    flow: ["Vendor PDF Invoice", "Vision LLM Extraction", "PO ↔ Receipt ↔ Invoice Matcher", "50–80% Auto-Approve", "Human Exception Queue + Audit Log"],
+    problem: "Small and mid-sized operators spend up to 40% of AP analyst hours manually cross-checking messy PDF vendor bills against Purchase Orders and Warehouse Receipts—and still leak 2–5% of spend to duplicate charges, unit-price creep, and unauthorized surcharges.",
+    solution: "Built a standalone Python + Streamlit executable (distributable as ReconciliationAgent.exe with zero Python install required for bookkeepers) that extracts structured line items from PDF invoices, matches them against PO and receiving logs, calculates exact dollar variance, auto-approves clean matches, and queues only discrepancies for one-click human approval or vendor dispute.",
+    codeLabel: "Actual Extracted JSON Record (TXN-0001 — Sanitized Test Fixture)",
+    code: `{
+  "invoice_number": "INV-V-1001-9935",
+  "invoice_date": "2026-01-20",
+  "vendor_name": "Acme Supply Co",
+  "po_reference": "PO-2024-0001",
+  "line_items": [
+    {
+      "sku": "BRG-750",
+      "description": "Heavy Duty Bearing",
+      "quantity": 144,
+      "unit_price": 220.0,
+      "line_total": 31680.0
+    }
+  ],
+  "extra_charges": [],
+  "total_amount": 31680.0
+}`
+  },
+  council: {
+    title: "Sovereign Council — On-Device 3-Model Adversarial Eval Engine",
+    flow: ["User Prompt", "Specialist Model (Gemma-4-E2B)", "Skeptic Model (Phi-4-mini)", "Judge Synthesis (Qwen3-8B)", "Confidence Score + Contradiction Log"],
+    problem: "Single-pass LLM calls frequently sound confident even when hallucinating—and cloud APIs cannot be used in air-gapped, sensitive, or offline environments.",
+    solution: "Engineered a Kotlin/Android multi-agent debate and evaluation engine (DebateEngine.kt) that sequentially loads three distinct local models with explicit adversarial roles (Specialist, Skeptic, Judge), tracks contradictions, outputs a structured CouncilSynthesis with a confidence score, and enforces custom hardware NPU/battery thermal throttling (ThermalGuard.kt) so mobile devices never overheat.",
+    codeLabel: "Actual Kotlin State & Synthesis Schema (DebateEngine.kt)",
+    code: `enum class InferenceMode { CONSENSUS, DEBATE }
+
+data class CouncilSynthesis(
+    val commonGround:    String,
+    val contradictions:  List<ResolvedContradiction>,
+    val verdict:         String,
+    val confidenceScore: Int,
+    val rawOutput:       String
+)`
+  },
+  fieldmedic: {
+    title: "FieldMedic AI — 15-Language Offline Clinical Triage",
+    flow: ["Local Phone Camera / Clinical Note", "On-Device ImageUtils Preprocessing", "Quantized 4-bit GGUF (llama.cpp / JNI)", "Offline Triage Guidance (15 Languages)", "Zero Data Leaves Device"],
+    problem: "After tearing my ACL and using vision AI to inspect my own knee MRI 12 days before the official radiologist report arrived, I focused on rural clinics in developing nations where there is no radiologist and no dependable internet connection.",
+    solution: "Built FieldMedic AI on Android using llama.cpp C++/JNI bindings to run quantized MedGemma-4B / Moondream2 models 100% locally on consumer smartphones across 15 languages. Paired the engineering with a rural clinic radiology & blood-test deployment plan for Ghana, published 'The Algorithmic Scalpel,' earned Stanford Online's AI in Healthcare Specialization Certificate, and donate the app free to developing-world charities.",
+    codeLabel: "Core On-Device Privacy & Architecture Guarantees",
+    code: `• Inference Runtime : llama.cpp C++ API via Android NDK / JNI (SmolLM.kt)
+• Model Format      : 4-bit quantized GGUF (MedGemma-4B / Moondream2)
+• Network Access    : ZERO cloud calls — 100% air-gapped patient privacy
+• Scope             : 15 languages, clinical triage & imaging support
+• Distribution      : Donated free to developing-world clinics & nonprofits`
+  },
+  bfi: {
+    title: "Heavy Equipment — 50-State Valuation & Arbitrage Pipeline",
+    flow: ["MachineryTrader Multi-Col PDF / Smart Glasses", "PyMuPDF + Gemini 2.5 Flash Extraction", "Local Parquet Auction Comps Lookup", "Hour Depreciation + 7-Tier Haversine Freight", "Margin-Protected Buy / No-Buy Sheet"],
+    problem: "Independent heavy-equipment buyers spend hours manually parsing dense MachineryTrader PDFs, cross-checking auction comps in spreadsheets, adjusting for machine hours, and estimating interstate heavy-haul freight—causing good deals to slip away to massive national chains.",
+    solution: "Engineered a full Python valuation and arbitrage pipeline combining PyMuPDF multi-column PDF parsing + Gemini 2.5 Flash vision extraction, a local Parquet historical auction database (auction_comps.parquet), machine-hour depreciation curves, 7-tier Haversine freight cost calculation across all 50 states, and CyanBridge Bluetooth Low Energy (BLE) smart-glasses integration for hands-free auction-yard capture.",
+    codeLabel: "Pipeline Modules & Data Flow",
+    code: `1. Ingest     : PyMuPDF PDF slicing + Gemini 2.5 Flash structured JSON specs
+2. Benchmark  : Vectorized lookup against local auction_comps.parquet
+3. Adjust     : Operating-hour depreciation + condition grading matrix
+4. Logistics  : Geocoded Haversine distance -> 7-tier heavy-haul freight table
+5. Field Mode : Android CyanBridge BLE smart-glasses hands-free capture`
+  },
+  retail: {
+    title: "Dual-LLM Retail Product Advisors (Tania's Treasures & 5-Pictures-5-Minutes)",
+    flow: ["5 Counter Photos", "Parallel Claude + Gemini Vision Calls", "Automated Agree / Diverge Check", "Conservative Buy / Sell Range", "Customer-Ready Listing Copy"],
+    problem: "Independent consignment, estate, antique, and specialty shops lose 20–30 minutes per walk-in item researching exact models, judging condition, checking comps, and writing online listings—and risking painful margin losses if a single AI model hallucinates a rare variant.",
+    solution: "Built lightweight, mobile-friendly web apps where a non-technical clerk snaps five quick photos at the counter. The backend calls Claude and Gemini in parallel, runs an automated Agree/Diverge check so uncertain items are explicitly flagged for human verification, outputs a conservative buy/sell price range, and generates polished listing copy in under five minutes.",
+    codeLabel: "Dual-Model Guardrail Pattern",
+    code: `• Parallel Vision Calls : Model A (Claude) + Model B (Gemini) inspect identical photos
+• Consensus Check       : Compare extracted make, variant, condition & valuation band
+• Decision Gate         : [AGREE] -> Auto-draft offer & listing
+                          [DIVERGE] -> Highlight exact disagreement for owner review`
+  },
+  ferrari: {
+    title: "Ferrari CAN-Bus & UDS AI Diagnostic Server",
+    flow: ["500 kbps CANable 2.0 + 12+8 SGW Bypass", "Background Frame Sniffer", "Strict Read-Only UDS Whitelist", "ECU Poll (BMS / Hybrid / BCM / SRS)", "Gemini Hex-to-Plain-English Advisor"],
+    problem: "Modern exotic vehicles output raw hexadecimal UDS Negative Response Codes (NRCs) across multiple control modules (BMS 0x641, Hybrid 0x660, BCM 0x600, SRS 0x623) that are opaque without dealer-only diagnostic suites—and sending an unsafe write command over CAN bus can brick a module.",
+    solution: "Built a custom Python/Flask diagnostic web server using python-can and udsoncan over a 500 kbps slcan interface. Implemented a strict read-only safety_whitelist_check permitting only safe diagnostic read services (0x22 ReadDataByIdentifier, 0x10 DiagnosticSessionControl, 0x3E TesterPresent) while feeding raw ECU telemetry and hex NRCs to Gemini 2.5 Flash for plain-English interpretation.",
+    codeLabel: "Actual Sanitized Python Safety Gate (Python for Ferrari.txt)",
+    code: `BUS_TYPE = os.getenv("CAN_BUS_TYPE", "slcan")
+CHANNEL  = os.getenv("CAN_CHANNEL", "COM3")
+BITRATE  = int(os.getenv("CAN_BITRATE", 500000))
+
+def safety_whitelist_check(service_id, data_identifier=None):
+    # Enforces a safety check on UDS service bytes to block risky control requests.
+    # Whitelist safe reading services only (0x22, 0x10, 0x3E)
+    ALLOWED_READ_ONLY = {0x22, 0x10, 0x3E}
+    return service_id in ALLOWED_READ_ONLY`
+  }
+};
+
+function openModal(id) {
+  const p = PROJECTS[id];
+  const flowHtml = p.flow.map((s, i) =>
+    `<span class="flow-step">${s}</span>` + (i < p.flow.length - 1 ? '<span class="flow-arrow">→</span>' : '')
+  ).join('');
+  document.getElementById('modal-body').innerHTML = `
+    <h3>${p.title}</h3>
+    <h4>System Architecture Flow</h4>
+    <div class="flow-bar">${flowHtml}</div>
+    <h4>Real-World Problem</h4>
+    <p>${p.problem}</p>
+    <h4>What I Built &amp; How It's Governed</h4>
+    <p>${p.solution}</p>
+    <h4>${p.codeLabel}</h4>
+    <div class="code-block">${p.code.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+  `;
+  document.getElementById('modal-backdrop').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modal-backdrop').classList.remove('open');
+}
+
+function filterCards(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#project-grid .card').forEach(card => {
+    const cats = card.dataset.cat.split(' ');
+    card.style.display = (cat === 'all' || cats.includes(cat)) ? 'flex' : 'none';
+  });
+}
+
+function copyEmail() {
+  navigator.clipboard.writeText('jeff@ludditelearning.com').then(() => {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  });
+}
+
+// Interactive AP Simulator
+const INITIAL_SIM = [
+  { id: "TXN-0001", vendor: "Acme Supply Co (PO-2024-0001)", detail: "Qty 144 × $220.00 matches PO & Warehouse Receipt exactly", variance: "$0.00", status: "Auto-Approved", type: "ok" },
+  { id: "TXN-0004", vendor: "Midwest Hydraulics (PO-2024-0004)", detail: "Invoice unit price $248 vs. PO $215 (+15.3% price creep on 60 units)", variance: "+$1,980.00", status: "Needs Review", type: "flag" },
+  { id: "TXN-0007", vendor: "Summit Freight LLC (PO-2024-0007)", detail: "Unauthorized 'Fuel & Handling Surcharge' not present on approved PO", variance: "+$1,245.50", status: "Needs Review", type: "flag" },
+  { id: "TXN-0009", vendor: "Apex Industrial Parts (PO-2024-0009)", detail: "Billed 120 units vs. 102 units confirmed on Warehouse Receiving Dock", variance: "+$1,596.23", status: "Needs Review", type: "flag" }
+];
+let simRows = JSON.parse(JSON.stringify(INITIAL_SIM));
+
+function renderSim() {
+  const tbody = document.getElementById('sim-tbody');
+  let openCount = 0;
+  tbody.innerHTML = simRows.map((r, idx) => {
+    if (r.type === 'flag') openCount++;
+    const badgeCls = r.type === 'ok' ? 'badge-ok' : (r.type === 'flag' ? 'badge-flag' : 'badge-done');
+    const actions = r.type === 'flag'
+      ? `<button class="btn btn-dark btn-sm" style="margin-right:4px;" onclick="decideSim(${idx}, 'Disputed w/ Vendor')">Dispute</button>
+         <button class="btn btn-ghost btn-sm" onclick="decideSim(${idx}, 'Approved Override')">Approve</button>`
+      : `<span style="color:var(--muted); font-size:0.8rem;">Logged</span>`;
+    return `<tr>
+      <td><strong>${r.id}</strong></td>
+      <td>${r.vendor}</td>
+      <td>${r.detail}</td>
+      <td><strong>${r.variance}</strong></td>
+      <td><span class="badge ${badgeCls}">${r.status}</span></td>
+      <td>${actions}</td>
+    </tr>`;
+  }).join('');
+  document.getElementById('sim-open').textContent = openCount > 0 ? `${openCount} Flagged` : '0 Open (All Cleared)';
+}
+
+function decideSim(idx, action) {
+  simRows[idx].status = action;
+  simRows[idx].type = 'done';
+  const ts = new Date().toLocaleTimeString();
+  document.getElementById('sim-audit-log').innerHTML =
+    `<strong>Immutable Audit Trail:</strong> [${ts}] Reviewer recorded <strong>${action}</strong> on <strong>${simRows[idx].id}</strong> (${simRows[idx].vendor}, Variance ${simRows[idx].variance}).`;
+  renderSim();
+}
+
+function resetSim() {
+  simRows = JSON.parse(JSON.stringify(INITIAL_SIM));
+  document.getElementById('sim-audit-log').innerHTML =
+    `<strong>Immutable Audit Trail:</strong> Ready — click "Dispute" or "Approve" above to log a reviewer decision.`;
+  renderSim();
+}
+
+renderSim();
+</script>
+</body>
+</html>
