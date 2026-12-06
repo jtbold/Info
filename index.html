@@ -297,8 +297,8 @@
   <div class="container">
     <div class="metrics-grid">
       <div class="metric-box">
-        <div class="metric-val">6 Shipped Systems</div>
-        <div class="metric-lbl">End-to-end AI apps across FinOps, Evals, Healthcare, Retail &amp; Hardware</div>
+        <div class="metric-val">7 AI Systems</div>
+        <div class="metric-lbl">End-to-end builds &amp; architectures across FinOps, Legal/Privacy, Evals, Healthcare, Retail &amp; Hardware</div>
       </div>
       <div class="metric-box">
         <div class="metric-val">Nearly 50% OpEx Cut</div>
@@ -326,8 +326,9 @@
     </div>
 
     <div class="filters">
-      <button class="filter-btn active" onclick="filterCards('all', this)">All Builds (6)</button>
+      <button class="filter-btn active" onclick="filterCards('all', this)">All Builds (7)</button>
       <button class="filter-btn" onclick="filterCards('finops', this)">Enterprise Finance &amp; Controls</button>
+      <button class="filter-btn" onclick="filterCards('legal', this)">Legal AI &amp; Zero-Egress Privacy</button>
       <button class="filter-btn" onclick="filterCards('evals', this)">Multi-Agent &amp; Evals</button>
       <button class="filter-btn" onclick="filterCards('health', this)">Edge AI &amp; Healthcare</button>
       <button class="filter-btn" onclick="filterCards('industrial', this)">Hardware &amp; Industrial</button>
@@ -356,7 +357,28 @@
       </article>
 
       <!-- Project 2 -->
-      <article class="card" data-cat="evals health">
+      <article class="card" data-cat="legal evals">
+        <span class="card-tag tag-blue">Legal AI &amp; Zero-Egress Privacy</span>
+        <h3>Sovereign Vault AI (Air-Gapped Legal &amp; Privileged AI)</h3>
+        <p class="card-summary">
+          Zero-egress, on-premises local AI architecture engineered for litigation, M&amp;A, and regulated firms to
+          eliminate the <em>Third-Party Cloud Discovery Trap</em>. Runs open-weight legal models (SaulLM) paired with
+          adversarial verification on local enterprise workstations so zero bytes of attorney-client privileged files
+          ever cross an external network.
+        </p>
+        <div class="impact-box">
+          <strong>Legal Workflow ROI:</strong> Indexes 500+ page depositions with page/line citations, flags contract indemnification &amp; cross-default risks, and recovers ~432 billable hours/yr per staffer with $0 cloud inference COGS.
+        </div>
+        <div class="tech-row">
+          <span class="tech">Zero-Egress / Air-Gapped</span><span class="tech">Local Legal LLMs (SaulLM)</span><span class="tech">Adversarial Verification</span><span class="tech">NVIDIA GB10 / On-Prem</span>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-dark btn-sm" onclick="openModal('legalvault')">Inspect Architecture &amp; ROI</button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="card" data-cat="evals health legal">
         <span class="card-tag tag-green">Multi-Agent &amp; Hallucination Evals</span>
         <h3>Sovereign Council (3-Model Adversarial Consensus)</h3>
         <p class="card-summary">
@@ -578,6 +600,18 @@ const PROJECTS = {
   "extra_charges": [],
   "total_amount": 31680.0
 }`
+  },
+  legalvault: {
+    title: "Sovereign Vault AI — Zero-Egress On-Premises Legal & Privileged AI",
+    flow: ["Privileged Exhibits & 500+ Page Depositions", "Local NVMe Ingestion (WAN Blocked)", "Open-Weight Legal LLM (SaulLM) + Sovereign Council", "Page/Line Citations & Contract Risk Flags", "Zero Cloud Subpoena Exposure"],
+    problem: "Commercial cloud AI platforms expose law firms to the Third-Party Cloud Discovery Trap: opposing counsel can subpoena prompt logs, uploaded exhibits, and vector caches from cloud AI vendors—risking waiver of attorney-client privilege and work-product protections—while single-model hallucinations risk court sanctions.",
+    solution: "Architected Sovereign Vault AI—combining our local document library, Sovereign Council adversarial verification (Specialist -> Skeptic -> Judge), and open-weight legal models (SaulLM) deployed strictly on off-the-shelf on-premises workstations (Dell Pro Max GB10 / HP ZGX Nano) with OS firewall outbound WAN blocking. Supports deposition contradiction tables with exact page/line citations, contract indemnification/cross-default risk flagging, and discovery deadline extraction.",
+    codeLabel: "Legal Appliance Workflow & Unit-Economics Model (Sovereign AI / Vault Architecture)",
+    code: `• Deposition Indexing : 500+ page transcripts -> cross-witness contradiction tables (page & line citations)
+• Contract Analysis   : Isolates non-standard indemnification, cross-default & jurisdictional clauses
+• Discovery Deadlines : Extracts court filing cutoffs & service dates into local calendar schemas
+• Privacy Guarantee   : OS-level outbound WAN block — $0 cloud inference COGS, zero third-party ESI
+• Firm Economics      : ~60% faster indexing (~9 hrs/wk / 432 hrs/yr recovered per paralegal or associate)`
   },
   council: {
     title: "Sovereign Council — On-Device 3-Model Adversarial Eval Engine",
